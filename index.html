@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consumir un JSON y crear elementos con createElement()</title>
+</head>
+<body>
+    <h1>Datos del móvil</h1>
+    <ol id="listaProducto"></ol>
+
+    <script>
+        fetch("producto.json")
+        .then(response => response.json())
+        .then(movil => {
+
+            let elementoLista;
+
+            elementoLista = document.createElement("li");
+            elementoLista.innerHTML = "Marca: " + movil.marca;
+            document.getElementById("listaProducto").appendChild(elementoLista);
+
+            elementoLista = document.createElement("li");
+            elementoLista.innerHTML = "Modelo: " + movil.modelo;
+            document.getElementById("listaProducto").appendChild(elementoLista);
+
+            // Array de características
+            for (caracteristica of movil.caracteristicas) { 
+                elementoLista = document.createElement("li");
+                elementoLista.innerHTML = "Característica: " + caracteristica;
+                document.getElementById("listaProducto").appendChild(elementoLista);
+            }
+
+        })
+    </script>
+
+</body>
+</html>
